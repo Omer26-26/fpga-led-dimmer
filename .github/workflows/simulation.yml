@@ -1,0 +1,17 @@
+name: Verilog simulation
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: Compile testbench
+        run: iverilog -g2012 -Wall -s tb_top_led_dimmer -o sim/tb.out src/debouncer.v src/pwm_led.v src/top_led_dimmer.v sim/tb_top_led_dimmer.v
+      - name: Run checks
+        run: vvp sim/tb.out
